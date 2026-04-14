@@ -34,9 +34,15 @@
 建议使用 Python 3.10 及以上版本。
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+如果你的系统未安装 `python3-venv`，也可以直接执行：
+
+```bash
+python3 -m pip install --break-system-packages -r requirements.txt
 ```
 
 ## 环境变量配置
@@ -66,7 +72,7 @@ PORT=8000
 ## 启动方式
 
 ```bash
-python app.py
+python3 app.py
 ```
 
 启动后访问：
@@ -98,7 +104,7 @@ http://127.0.0.1:8000
 项目包含一个基础冒烟测试，覆盖页面访问、批量上传、结果生成和 Excel 导出流程：
 
 ```bash
-python -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 ```
 
 ## 说明
