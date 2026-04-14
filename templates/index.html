@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 图片批量分析导出工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Python + Flask + Vision Model</p>
+                <h1>AI 图片批量分析并导出 Excel</h1>
+                <p class="subtitle">
+                    上传一个文件夹中的图片，自定义提示词，让大模型逐张分析图片内容，
+                    自动汇总结果并导出为 Excel。
+                </p>
+            </div>
+            <div class="hero-card">
+                <div class="meta-item">
+                    <span class="meta-label">默认模型</span>
+                    <span class="meta-value">{{ default_model }}</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">支持格式</span>
+                    <span class="meta-value">PNG / JPG / JPEG / WEBP / GIF / BMP</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">处理方式</span>
+                    <span class="meta-value">批量分析 + 结果预览 + Excel 导出</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <form id="generate-form" class="form-grid">
+                <div class="field">
+                    <label for="folder-input">上传图片文件夹</label>
+                    <input
+                        id="folder-input"
+                        name="folder"
+                        type="file"
+                        webkitdirectory
+                        directory
+                        multiple
+                        accept=".png,.jpg,.jpeg,.webp,.gif,.bmp"
+                    >
+                    <p class="hint">请选择包含图片的文件夹，页面会自动过滤非图片文件。</p>
+                </div>
+
+                <div class="field">
+                    <label for="prompt-input">自定义提示词</label>
+                    <textarea
+                        id="prompt-input"
+                        name="prompt"
+                        rows="8"
+                        placeholder="例如：请识别图片中的商品名称、规格、价格和关键信息，并整理成简洁描述。"
+                    ></textarea>
+                    <p class="hint">
+                        提示词越明确，导出的 Excel 内容越贴近你的业务需求，例如 OCR、质检、商品信息整理、场景描述等。
+                    </p>
+                </div>
+
+                <div class="actions">
+                    <button id="submit-button" type="submit">开始生成</button>
+                    <a id="download-link" class="ghost-button hidden" href="#">下载 Excel</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="status-bar">
+                <div>
+                    <h2>处理状态</h2>
+                    <p id="selection-summary">尚未选择文件夹。</p>
+                </div>
+                <div id="loading-indicator" class="loading hidden">处理中，请稍候...</div>
+            </div>
+
+            <div id="result-summary" class="summary hidden"></div>
+
+            <div class="table-wrapper hidden" id="result-table-wrapper">
+                <table id="result-table">
+                    <thead>
+                        <tr>
+                            <th>文件名</th>
+                            <th>相对路径</th>
+                            <th>状态</th>
+                            <th>AI 生成内容</th>
+                            <th>错误信息</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
